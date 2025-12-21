@@ -1,31 +1,34 @@
 # Dotfiles
 
-**macOS** と **Windows (WSL 2)** 両方に対応した、再現性の高い開発環境設定です。
-**GNU Stow** によるシンボリックリンク管理と、**Homebrew** によるパッケージ管理を組み合わせています。
+**macOS** と **Windows (WSL 2)** の両方で、完全に同じ操作感を実現する開発環境設定です。
+**GNU Stow** による管理と、**Homebrew** によるパッケージ管理をベースに構築しています。
 
-![Badge](https://img.shields.io/badge/managed%20with-GNU%20Stow-blue)
-![Badge](https://img.shields.io/badge/shell-zsh-green)
+![Badge](https://img.shields.io/badge/OS-macOS%20%7C%20Windows(WSL2)-lightgrey)
+![Badge](https://img.shields.io/badge/Shell-Zsh%20%2B%20Starship-blue)
+![Badge](https://img.shields.io/badge/Manager-GNU%20Stow-green)
 
-## 🛠 技術スタック / 特徴
+## 🛠 Features
 
-* **OS:** macOS (Apple Silicon/Intel) / Windows (WSL 2 Ubuntu) 完全対応
-* **Shell:** Zsh + [Starship](https://starship.rs/) (高速・高機能プロンプト)
-* **Package Manager:** [Homebrew](https://brew.sh/) (Brewfileによるコード管理)
+* **Cross Platform:** macOS と Windows (WSL 2 Ubuntu) で共通の `.zshrc` を使用。
+* **Shell Environment:** Zsh + [Starship](https://starship.rs/) による高速・高機能なプロンプト。
+* **Package Management:** [Homebrew](https://brew.sh/) (via `Brewfile`) でツールを一元管理。
 * **Terminal:**
     * **macOS:** [Ghostty](https://mitchellh.com/ghostty)
-    * **Windows:** Windows Terminal (Ghosttyライクな見た目に設定)
-* **Languages & Runtimes:**
-    * **Python:** Miniconda + [uv](https://github.com/astral-sh/uv) (爆速環境構築)
+    * **Windows:** Windows Terminal (Ghosttyライクな見た目に設定推奨)
+* **Dev Environment:**
+    * **Python:** Miniconda (環境分離) + [uv](https://github.com/astral-sh/uv) (高速パッケージ管理)
     * **Node.js:** [fnm](https://github.com/Schniz/fnm) (Fast Node Manager)
-    * **Others:** Go, Rust, C/C++ (GCC/Clang)
-* **Editor:** VSCode (設定の同期機能 + WSL拡張機能を使用)
+    * **C/C++:** GCC (Linux) / Clang (macOS)
+* **Editor:** VSCode (Settings Sync & WSL Extension)
 
-## 📂 ディレクトリ構成
+---
+
+## 📂 Directory Structure
 
 ```text
 ~/dotfiles
 ├── homebrew/
-│   └── Brewfile           # アプリ・ツールの定義ファイル
+│   └── Brewfile           # アプリ・ツールのインストールリスト (OS分岐あり)
 ├── zsh/
 │   ├── .zshrc             # シェル設定本体
 │   └── .zsh_aliases       # エイリアス定義
@@ -35,92 +38,78 @@
 │   ├── .gitconfig         # Git設定
 │   └── .gitignore_global  # グローバルな除外設定
 ├── scripts/
-│   └── install.sh         # 初回セットアップ用スクリプト
+│   └── install.sh         # 初回セットアップ用自動化スクリプト
 └── README.md
-
 ```
 
 ---
 
-## 🚀 インストール手順 (Installation)
+## 🚀 Installation
 
-### 1. 事前準備 (Prerequisites)
+### 1. Prerequisites (事前準備)
 
-リポジトリをクローンする前に、各OSで以下の準備を行ってください。
-
-#### 🍎 macOS の場合
+#### 🍎 macOS
 
 Xcode Command Line Tools と Homebrew をインストールします。
 
 ```bash
 xcode-select --install
 /bin/bash -c "$(curl -fsSL [https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh](https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh))"
-
 ```
 
-#### 🪟 Windows (WSL 2) の場合
+#### 🪟 Windows (WSL 2)
 
-1. **WSL 2 (Ubuntu)** をセットアップします (`wsl --install`)。
+1. **WSL 2 (Ubuntu)** をインストールします (`wsl --install`)。
 2. Ubuntu 内に **Homebrew (Linuxbrew)** をインストールします。
 ```bash
 /bin/bash -c "$(curl -fsSL [https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh](https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh))"
-# ※ インストール完了後に表示される手順に従ってパスを通してください
-
+# ※ インストール後に表示されるコマンドを実行してパスを通してください
 ```
 
-
-3. **Git** をインストールします。
+3. **Git** と **GCC** をインストールします。
 ```bash
-sudo apt update && sudo apt install git -y
-
+sudo apt update && sudo apt install git build-essential -y
 ```
 
+### 2. Setup (セットアップ実行)
 
-
-### 2. セットアップ実行 (Setup)
-
-リポジトリをクローンし、インストールスクリプトを実行します。
+リポジトリをクローンし、インストールスクリプトを実行します。これだけで環境が整います。
 
 ```bash
 # ホームディレクトリにクローン
-git clone [https://github.com/YOUR_USERNAME/dotfiles.git](https://github.com/YOUR_USERNAME/dotfiles.git) ~/dotfiles
+git clone [https://github.com/NanakiOhashi-JP/dotfiles.git](https://github.com/NanakiOhashi-JP/dotfiles.git) ~/dotfiles
 
 # セットアップスクリプトの実行
 cd ~/dotfiles
 chmod +x scripts/install.sh
 ./scripts/install.sh
-
 ```
 
-**スクリプトが行うこと:**
+**スクリプトの処理内容:**
 
-1. **アプリの一括インストール:** `Brewfile` に基づきツールをインストールします（OS判定あり）。
-* Mac: CLIツール + GUIアプリ (Cask)
-* WSL: CLIツール + Miniconda (手動インストール自動化)
-
-
-2. **設定の反映:** GNU Stow を使い、`.zshrc` などのシンボリックリンクを貼ります。
-3. **シェルの変更:** デフォルトシェルを `zsh` に変更します。
+1. `Brewfile` に基づき、Git, Starship, uv, fnm などを一括インストール。
+2. WSLの場合のみ、Miniconda を公式インストーラーから自動セットアップ。
+3. GNU Stow を使い、設定ファイル（zsh, git, ghostty）のシンボリックリンクを作成。
+4. デフォルトシェルを `zsh` に変更。
 
 ---
 
-## ⚙️ インストール後の手動設定 (Post-Install)
+## ⚙️ Post-Installation (インストール後の作業)
 
 スクリプト完了後、ターミナルを再起動し、以下の設定を行ってください。
 
 ### 1. Node.js の有効化
 
-管理ツール `fnm` は入っていますが、Node.js本体はまだ入っていません。
+`fnm` はインストールされていますが、Node.js 本体を入れる必要があります。
 
 ```bash
 fnm install --lts
-
 ```
 
 ### 2. VSCode の設定
 
 * **設定の同期:** GitHubアカウントでログインし、「設定の同期 (Settings Sync)」を有効化してください。
-* **WSL拡張機能:** Windowsで使用する場合、拡張機能「WSL」をインストールし、常に `code .` でWSLモードで起動してください。
+* **WSLユーザー:** 拡張機能「WSL」をインストールし、常に `code .` でWSLモードで起動してください。
 
 ### 3. フォント設定 (Windowsのみ)
 
@@ -132,35 +121,38 @@ macOSは自動でインストールされますが、Windowsでは手動設定�
 ### 4. Git ユーザー設定 (初回のみ)
 
 ```bash
-git config --global user.name "あなたの名前"
+git config --global user.name "Your Name"
 git config --global user.email "your@email.com"
-
 ```
 
 ---
 
-## 📝 運用方法 (Usage)
+## 📝 Tips
+
+### Python環境の使い方 (Hybrid Workflow)
+
+Minicondaで環境を作り、ライブラリ管理は高速な `uv` を使う構成になっています。
+
+```bash
+# 1. 環境作成 (Conda)
+conda create -n my-env python=3.10
+conda activate my-env
+
+# 2. ライブラリ追加 (uv) -> pipより圧倒的に高速
+uv pip install numpy pandas
+```
 
 ### 設定を変更する場合
 
 `~/dotfiles` 内のファイルを編集し、Gitでプッシュしてください。
 
 ```bash
+# 例: エイリアスを追加
 code ~/dotfiles/zsh/.zsh_aliases
 # 編集後...
 git add .
-git commit -m "エイリアスを追加"
+git commit -m "Add new alias"
 git push
-
-```
-
-### 新しいツールを追加する場合
-
-`~/dotfiles/homebrew/Brewfile` に追記し、以下を実行します。
-
-```bash
-brew bundle --file ~/dotfiles/homebrew/Brewfile
-
 ```
 
 ---
@@ -169,6 +161,17 @@ brew bundle --file ~/dotfiles/homebrew/Brewfile
 
 MIT License
 
-```
+***
+
+### 更新手順
+
+1.  VSCodeで `README.md` を開きます。
+2.  中身をすべて消して、上記のコードを貼り付けて保存します。
+3.  以下のコマンドでGitHubに反映させます。
+
+```bash
+git add README.md
+git commit -m "Update README: Final documentation for WSL/Mac setup"
+git push
 
 ```
