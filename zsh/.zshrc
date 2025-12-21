@@ -42,17 +42,21 @@ if command -v uv &> /dev/null; then
 fi
 
 # --- Conda setup ---
-# 1. Brew版 (Mac / formula)
-if command -v brew &> /dev/null && [[ -d "$(brew --prefix miniconda 2>/dev/null)/bin" ]]; then
-    source "$(brew --prefix miniconda)/bin/activate"
-# 1b. Homebrew Cask版 (Mac)
-elif [[ -d "/opt/homebrew/Caskroom/miniconda/base/bin" ]]; then
-    export PATH="/opt/homebrew/Caskroom/miniconda/base/bin:$PATH"
-elif [[ -d "/usr/local/Caskroom/miniconda/base/bin" ]]; then
-    export PATH="/usr/local/Caskroom/miniconda/base/bin:$PATH"
-# 2. 手動インストール版 (WSL/Linux)
-elif [[ -d "$HOME/miniconda3/bin" ]]; then
-    export PATH="$HOME/miniconda3/bin:$PATH"
+# Miniconda手動インストール版のパス設定
+if [[ -d "$HOME/miniconda3/bin" ]]; then
+    # >>> conda initialize >>>
+    __conda_setup="$("$HOME/miniconda3/bin/conda" 'shell.zsh' 'hook' 2> /dev/null)"
+    if [ $? -eq 0 ]; then
+        eval "$__conda_setup"
+    else
+        if [ -f "$HOME/miniconda3/etc/profile.d/conda.sh" ]; then
+            . "$HOME/miniconda3/etc/profile.d/conda.sh"
+        else
+            export PATH="$HOME/miniconda3/bin:$PATH"
+        fi
+    fi
+    unset __conda_setup
+    # <<< conda initialize <<<
 fi
 
 # (base) を自動で有効化したくない場合

@@ -17,6 +17,19 @@ brew bundle --file "$DOTFILES_DIR/homebrew/Brewfile"
 
 # --- Linux (WSL) 専用設定 ---
 if [ "$(uname)" != "Darwin" ]; then
+    # Zshのインストール
+    if ! command -v zsh &> /dev/null; then
+        if command -v apt &> /dev/null; then
+            echo "🐚 Installing Zsh..."
+            sudo apt update
+            sudo apt install -y zsh
+        else
+            echo "⚠️  zsh not found, but apt is unavailable. Skipping zsh install."
+        fi
+    else
+        echo "✅ Zsh is already installed."
+    fi
+
     # GCC (build-essential) が入ってなければ入れる
     if ! command -v gcc &> /dev/null; then
         if command -v apt &> /dev/null; then
@@ -25,6 +38,16 @@ if [ "$(uname)" != "Darwin" ]; then
             sudo apt install -y build-essential
         else
             echo "⚠️  gcc not found, but apt is unavailable. Skipping build-essential install."
+        fi
+    fi
+
+    # Locale の設定 (Perlの警告対策)
+    if ! locale -a | grep -qi "en_US.utf8"; then
+        if command -v apt &> /dev/null; then
+            echo "🌍 Generating en_US.UTF-8 locale..."
+            sudo apt install -y locales
+            sudo locale-gen en_US.UTF-8
+            sudo update-locale LANG=en_US.UTF-8
         fi
     fi
 
