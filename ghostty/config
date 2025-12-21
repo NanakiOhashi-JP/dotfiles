@@ -1,0 +1,8 @@
+theme = "Tokyo Night"
+font-family = "Hack Nerd Font Mono"
+font-size = 14
+window-height = 40
+window-width = 120
+command = zsh
+keybind = ctrl+shift+c=copy_to_clipboard
+keybind = ctrl+shift+v=paste_from_clipboard

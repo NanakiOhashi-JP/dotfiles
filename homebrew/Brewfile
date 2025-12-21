@@ -1,0 +1,55 @@
+# --- Taps ---
+# ※ homebrew/core, cask, bundle, cask-fonts は現在のHomebrewでは記述不要（または廃止）です
+
+# --- Common Tools (Mac & WSL) ---
+brew "git"
+brew "git-lfs"
+brew "stow"
+brew "fzf"
+brew "starship"
+brew "gh"
+brew "bat"
+brew "eza"
+brew "jq"
+brew "go"
+brew "rust"
+brew "fnm"
+
+# Python / Data Science
+brew "uv"           # 爆速Python管理
+
+# --- Mac Only ---
+if OS.mac?
+  cask "miniconda"  # Conda環境 (Mac only)
+  # GUI Apps
+  cask "google-chrome"
+  cask "google-japanese-ime"
+  cask "visual-studio-code"
+  cask "ghostty"
+  cask "docker"
+  cask "slack"
+  cask "postman"
+  cask "dash"
+  cask "charles"
+  cask "authy"
+  cask "clipy"
+  cask "raycast"
+  cask "sketch"
+  cask "adobe-creative-cloud"
+  
+  # Fonts (現在はメインリポジトリに含まれています)
+  cask "font-hack-nerd-font"
+
+  # App Store
+  brew "mas"
+  mas "Xcode", id: 497799835
+  mas "Keynote", id: 409183694
+  mas "Nimbus Note", id: 1125725441
+  mas "PicGIF Lite", id: 844918735
+end
+
+# --- Linux / WSL Only ---
+if OS.linux?
+  # GCCはaptで入れたので、ここでの記述は不要になりました
+  # 他にLinux専用で入れたいものがあればここに書きます
+end

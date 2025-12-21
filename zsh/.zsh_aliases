@@ -1,0 +1,21 @@
+# ls replacement
+if command -v eza &> /dev/null; then
+    alias ls='eza --icons'
+    alias ll='eza -al --icons'
+else
+    alias ll='ls -al'
+fi
+
+# Git
+alias g='git'
+alias ga='git add'
+alias gc='git commit -m'
+alias gp='git push'
+alias gs='git status'
+
+# Copy to Clipboard (OS check)
+if [[ "$(uname)" == "Darwin" ]]; then
+    alias copy='pbcopy'
+else
+    alias copy='clip.exe'
+fi
