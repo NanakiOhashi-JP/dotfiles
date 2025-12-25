@@ -52,7 +52,8 @@ if [ "$(uname)" != "Darwin" ]; then
     fi
 
     # --- 追加: Minicondaのインストール (Linux/WSL用) ---
-    if ! command -v conda &> /dev/null; then
+    # WSLではWindowsのcondaが見つかる可能性があるため、Linux版の存在を直接チェック
+    if [[ ! -f "$HOME/miniconda3/bin/conda" ]]; then
         echo "🐍 Installing Miniconda manually for Linux..."
         mkdir -p "$HOME/miniconda3"
         wget https://repo.anaconda.com/miniconda/Miniconda3-latest-Linux-x86_64.sh -O ~/miniconda.sh

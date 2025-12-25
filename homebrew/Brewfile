@@ -18,6 +18,9 @@ brew "fnm"
 # Python / Data Science
 brew "uv"           # 爆速Python管理
 
+# Cloud
+brew "azure-cli"
+
 # --- Mac Only ---
 if OS.mac?
   # GUI Apps

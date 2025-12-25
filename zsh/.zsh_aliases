@@ -19,3 +19,11 @@ if [[ "$(uname)" == "Darwin" ]]; then
 else
     alias copy='clip.exe'
 fi
+
+# === Azure Control ===
+# 変数がセットされている時だけ有効にする（安全策）
+if [ -n "$AZURE_VM_NAME" ]; then
+    alias vm-on='az vm start -g $AZURE_RG_NAME -n $AZURE_VM_NAME && echo "🚀 VM Started!"'
+    alias vm-off='az vm deallocate -g $AZURE_RG_NAME -n $AZURE_VM_NAME && echo "💤 VM Stopped (Deallocated)!"'
+    alias vm-status='az vm show -d -g $AZURE_RG_NAME -n $AZURE_VM_NAME --query "powerState" -o tsv'
+fi

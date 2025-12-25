@@ -1,3 +1,11 @@
+# --- 0. WSL Path Priority (prevent Windows binaries from shadowing Linux ones) ---
+if [[ "$(uname -r)" == *microsoft* ]] || [[ "$(uname -r)" == *WSL* ]]; then
+    # Prepend Linux conda to PATH before Windows paths
+    if [[ -d "$HOME/miniconda3/bin" ]]; then
+        export PATH="$HOME/miniconda3/bin:$PATH"
+    fi
+fi
+
 # --- 1. Homebrew Path Setup ---
 if [[ "$(uname)" == "Darwin" ]]; then
     if [[ -f /opt/homebrew/bin/brew ]]; then
@@ -63,3 +71,6 @@ fi
 export CONDA_AUTO_ACTIVATE_BASE=false
 
 # Conda初期化ブロック (conda init によって自動生成される部分があれば、それも有効になります)
+
+# --- 6. Load Local Configuration (Git管理外) ---
+[ -f ~/.zshrc.local ] && source ~/.zshrc.local
