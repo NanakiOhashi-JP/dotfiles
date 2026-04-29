@@ -12,8 +12,35 @@ if ! command -v brew &> /dev/null; then
     exit 1
 fi
 
-echo "📦 Installing apps..."
-brew bundle --file "$DOTFILES_DIR/homebrew/Brewfile"
+BREWFILE="$DOTFILES_DIR/homebrew/Brewfile"
+echo "📦 Installing apps... (Brewfile: $BREWFILE)"
+
+# Sanity checks before running brew bundle
+if [ ! -f "$BREWFILE" ]; then
+    echo "❌ Brewfile not found: $BREWFILE"
+    echo "   Fix: git checkout -- homebrew/Brewfile"
+    exit 1
+fi
+
+if ! grep -q '[^[:space:]]' "$BREWFILE"; then
+    echo "❌ Brewfile is empty or contains only whitespace: $BREWFILE"
+    echo "   Fix: git checkout -- homebrew/Brewfile"
+    exit 1
+fi
+
+brew bundle --file "$BREWFILE"
+
+# Verify stow is available after brew bundle
+if ! command -v stow &> /dev/null; then
+    echo "❌ stow not found after 'brew bundle'."
+    echo "   Brewfile may not have been parsed correctly (bundle list may be empty)."
+    echo "   Diagnose with:"
+    echo "     brew bundle list --file \"$BREWFILE\""
+    echo "     brew bundle --file \"$BREWFILE\" --verbose"
+    echo "   Or install directly:"
+    echo "     brew install stow"
+    exit 1
+fi
 
 # --- Linux (WSL) 専用設定 ---
 if [ "$(uname)" != "Darwin" ]; then
