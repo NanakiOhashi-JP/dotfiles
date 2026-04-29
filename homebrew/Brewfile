@@ -45,9 +45,6 @@ if OS.mac?
   # App Store
   brew "mas"
   mas "Xcode", id: 497799835
-  mas "Keynote", id: 409183694
-  mas "Nimbus Note", id: 1125725441
-  mas "PicGIF Lite", id: 844918735
 end
 
 # --- Linux / WSL Only ---
