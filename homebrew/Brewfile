@@ -33,7 +33,7 @@ if OS.mac?
   cask "postman"
   cask "dash"
   cask "charles"
-  cask "authy"
+  # cask "authy"
   cask "clipy"
   cask "raycast"
   cask "sketch"
