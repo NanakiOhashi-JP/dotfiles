@@ -25,19 +25,16 @@ brew "azure-cli"
 if OS.mac?
   # GUI Apps
   cask "google-chrome"
-  cask "google-japanese-ime"
+  # cask "google-japanese-ime"
   cask "visual-studio-code"
   cask "ghostty"
   cask "docker"
   cask "slack"
   cask "postman"
   cask "dash"
-  cask "charles"
-  # cask "authy"
   cask "clipy"
   cask "raycast"
   cask "sketch"
-  cask "adobe-creative-cloud"
   
   # Fonts (現在はメインリポジトリに含まれています)
   cask "font-hack-nerd-font"
