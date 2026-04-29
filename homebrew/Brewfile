@@ -33,7 +33,7 @@ if OS.mac?
   cask "postman"
   cask "dash"
   cask "charles"
-  cask "authy"
+  # cask "authy"  # ※ Authy は Homebrew Cask から削除されました。公式サイト (https://authy.com) から手動でインストールしてください。
   cask "clipy"
   cask "raycast"
   cask "sketch"
